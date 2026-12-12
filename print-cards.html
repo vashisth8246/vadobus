@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VadoBus — Photoshop-Style Printable UI Presentation Cards (Vadodara PM-eBus Sewa)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --eco: #0d9488;
+      --eco-dark: #0f766e;
+      --blue: #0284c7;
+      --orange: #ea580c;
+      --purple: #7c3aed;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0b1120;
+      color: var(--ink);
+      padding: 24px;
+    }
+
+    .toolbar {
+      max-width: 1400px;
+      margin: 0 auto 20px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #f8fafc;
+    }
+
+    .toolbar-btn {
+      border: none;
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .boards-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* Exact A4 Landscape Studio Artboard (1400 x 920) */
+    .board {
+      width: 1400px;
+      height: 920px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(2, 132, 199, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #f8fafc 0%, #eef6f5 52%, #eff6ff 100%);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      padding: 30px 40px 26px;
+    }
+
+    .board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .board-dark {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.20) 0%, transparent 42%),
+        linear-gradient(145deg, #0b1324 0%, #0f172a 55%, #111c33 100%);
+      color: #f8fafc;
+    }
+
+    .board-dark::before {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    /* Header & Footer inside Artboard */
+    .b-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid rgba(15, 23, 42, 0.09);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .board-dark .b-header {
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .b-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--eco-dark);
+    }
+
+    .board-dark .b-kicker { color: #5eead4; }
+
+    .b-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 2px 0 0;
+      letter-spacing: -0.4px;
+    }
+
+    .b-badge-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .b-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .board-dark .b-pill {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.18);
+      color: #f8fafc;
+    }
+
+    .b-pill-accent {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      border: none;
+    }
+
+    .b-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 490px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .b-main-wide {
+      grid-template-columns: 1fr;
+    }
+
+    .b-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px solid rgba(15, 23, 42, 0.09);
+      padding-top: 12px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .board-dark .b-footer {
+      border-top-color: rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+    }
+
+    /* Realistic Photoshop Device Mockup */
+    .mockup-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .device {
+      width: 344px;
+      height: 696px;
+      background: linear-gradient(145deg, #1e293b, #020617);
+      border-radius: 44px;
+      padding: 11px;
+      box-shadow:
+        0 35px 70px rgba(15, 23, 42, 0.35),
+        0 10px 24px rgba(13, 148, 136, 0.18),
+        inset 0 0 0 2px rgba(255,255,255,0.22);
+      position: relative;
+    }
+
+    .device-sm {
+      width: 288px;
+      height: 586px;
+      border-radius: 36px;
+      padding: 9px;
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      background: #f1f5f9;
+      border-radius: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+    }
+
+    .device-sm .screen { border-radius: 28px; }
+
+    .s-status {
+      height: 30px;
+      background: #0f766e;
+      color: #fff;
+      padding: 5px 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .s-island {
+      width: 72px;
+      height: 16px;
+      background: #020617;
+      border-radius: 999px;
+    }
+
+    .s-header {
+      background: linear-gradient(135deg, #0f766e, #0d9488 65%, #0284c7);
+      color: #fff;
+      padding: 8px 14px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s-body {
+      flex: 1;
+      padding: 10px 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .s-nav {
+      height: 52px;
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      font-size: 9px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .s-nav > div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .s-nav .on {
+      color: #0f766e;
+      background: #f0fdfa;
+      font-weight: 800;
+    }
+
+    .ui-card {
+      background: #fff;
+      border-radius: 13px;
+      padding: 9px 10px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .ui-pill {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .p-eco { background: #ccfbf1; color: #0f766e; }
+    .p-grn { background: #dcfce7; color: #15803d; }
+    .p-amb { background: #fef3c7; color: #b45309; }
+    .p-red { background: #fee2e2; color: #b91c1c; }
+    .p-slt { background: #f1f5f9; color: #334155; }
+
+    /* Numbered Photoshop Callout Pins */
+    .pin {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      border: 2.5px solid #fff;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.45);
+      z-index: 5;
+    }
+
+    /* Right-side Editorial Spec Cards */
+    .spec-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flow-banner {
+      background: #fff;
+      border-left: 5px solid var(--eco);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .board-dark .flow-banner {
+      background: rgba(255,255,255,0.06);
+      border-color: #14b8a6;
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .callout-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 15px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .board-dark .callout-card {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .c-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .c-head {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .c-body {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .board-dark .c-body { color: #cbd5e1; }
+
+    .c-land {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--eco-dark);
+    }
+
+    .board-dark .c-land { color: #5eead4; }
+
+    /* Flow Diagram Styles for Board 01 */
+    .sitemap-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .flow-col {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flow-node {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+
+    .flow-node-sub {
+      background: rgba(20, 184, 166, 0.14);
+      border: 1.5px solid #2dd4bf;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .arrow-down {
+      text-align: center;
+      color: #5eead4;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* Dual Device Showcase */
+    .dual-devices {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Print Styles */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .toolbar { display: none !important; }
+      .boards-stack { gap: 0; }
+      .board {
+        width: 297mm;
+        height: 210mm;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        padding: 10mm 14mm;
+      }
+      .board:last-child {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong style="font-size:15px;">🎨 VadoBus — Faculty Presentation & Photoshop-Style Printable Cards (8 Boards)</strong>
+      <div style="font-size:12px; color:#cbd5e1; margin-top:2px;">
+        Print directly on A4 Landscape (Ctrl+P → Background Graphics ON) or use the exported PNG files in <code>print-cards/</code>.
+      </div>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <a class="toolbar-btn" href="index.html" style="background:rgba(255,255,255,0.14);">← Back to Interactive Prototype</a>
+      <button class="toolbar-btn" onclick="window.print()">🖨️ Print / Save All 8 Cards as PDF</button>
+    </div>
+  </div>
+
+  <div class="boards-stack">
+
+    <!-- ==================== BOARD 01: COMPLETE USER FLOW & SITEMAP ==================== -->
+    <section class="board board-dark" id="board-1">
+      <div class="b-header">
+        <div>
+          <div class="b-kicker">UI/UX ARCHITECTURE · VADODARA PM-eBUS SEVA</div>
+          <h1 class="b-title">Complete App Navigation Flow &amp; Screen Hierarchy</h1>
+        </div>
+        <div class="b-badge-group">
+          <span class="b-pill">Ref: Mo Bus + Chalo + Namma BMTC</span>
+          <span class="b-pill b-pill-accent">CARD 01 / 08</span>
+        </div>
+      </div>
+
+      <div class="b-main b-main-wide" style="align-content:space-between;">
+        <div class="flow-banner" style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
+          <div>
+            <strong style="font-size:14px; color:#5eead4;">HOW THE APP WORKS (END-TO-END FLOW):</strong>
+            <div style="font-size:12.5px; color:#e2e8f0; margin-top:3px;">
+              5 simple bottom tabs ensure commuters reach any route, bus timing, nearby stop, or QR ticket in <strong>≤ 3 taps</strong> from launch.
+            </div>
+          </div>
+          <span class="b-pill b-pill-accent" style="white-space:nowrap;">Hub: Janmahal Railway Station</span>
+        </div>
+
+        <div class="sitemap-grid">
+          <!-- Col 1: Home -->
+          <div class="flow-col">
+            <div style="font-size:11px; font-weight:800; color:#5eead4;">TAB 1 · ENTRY SCREEN</div>
+            <div class="flow-node">
+              <strong style="font-size:13px;">🏠 Home Screen</strong>
+              <ul style="margin:6px 0 0; padding-left:15px; font-size:11px; color:#475569; line-height:1.45;">
+                <li>EN / ગુજ / हिं Language Bar</li>
+                <li>From → To Trip Planner</li>
+                <li>Live Vadodara e-Bus Map</li>
+                <li>Nearby Stops (≤ 500m)</li>
+              </ul>
+            </div>
+            <div class="arrow-down">↓ Tap "Find e-Buses"</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 1A: Trip Results</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Matches direct corridor or Janmahal hub transfer with exact km &amp; ₹5–₹30 fare.</div>
+            </div>
+            <div class="arrow-down">↓ Tap Map Stop Pin</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 1B: Stop Board</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Opens Stop Live Arrivals &amp; Walking Directions.</div>
+            </div>
+          </div>
+
+          <!-- Col 2: Routes -->
+          <div class="flow-col">
+            <div style="font-size:11px; font-weight:800; color:#5eead4;">TAB 2 · ROUTES &amp; TIMINGS</div>
+            <div class="flow-node">
+              <strong style="font-size:13px;">🚌 Routes Directory</strong>
+              <ul style="margin:6px 0 0; padding-left:15px; font-size:11px; color:#475569; line-height:1.45;">
+                <li>All 6 Official Routes (1–6)</li>
+                <li>Filter: 12m / 9m PM-eBus</li>
+                <li>Exact km &amp; Trip Counts</li>
+              </ul>
+            </div>
+            <div class="arrow-down">↓ Tap Any Route (e.g. R1)</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 2A: Stop Stepper</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">All stops (EN + ગુજ), Up/Return toggle &amp; trip-wise times.</div>
+            </div>
+            <div class="arrow-down">↓ Switch to Schedule</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 2B: Shift Timetable</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Morning &amp; Afternoon shift trip rows for both directions.</div>
+            </div>
+          </div>
+
+          <!-- Col 3: Stops -->
+          <div class="flow-col">
+            <div style="font-size:11px; font-weight:800; color:#5eead4;">TAB 3 · BUS STOPS</div>
+            <div class="flow-node">
+              <strong style="font-size:13px;">📍 Bus Stops Finder</strong>
+              <ul style="margin:6px 0 0; padding-left:15px; font-size:11px; color:#475569; line-height:1.45;">
+                <li>GPS-sorted nearest stops</li>
+                <li>Landmark cues (MSU, GIDC)</li>
+                <li>Serving route badges</li>
+              </ul>
+            </div>
+            <div class="arrow-down">↓ Tap Any Stop</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 3A: Arrival Board</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Next buses ETA, scheduled time &amp; crowd status.</div>
+            </div>
+            <div class="arrow-down">↓ Tap Amenities / Walk</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 3B: Stop Facilities</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Shelter, Wheelchair Ramp, NCMC Kiosk &amp; Walk Map.</div>
+            </div>
+          </div>
+
+          <!-- Col 4: Tickets -->
+          <div class="flow-col">
+            <div style="font-size:11px; font-weight:800; color:#5eead4;">TAB 4 · FARE &amp; NCMC</div>
+            <div class="flow-node">
+              <strong style="font-size:13px;">🎫 Tickets &amp; NCMC</strong>
+              <ul style="margin:6px 0 0; padding-left:15px; font-size:11px; color:#475569; line-height:1.45;">
+                <li>Vadodara NCMC Card Balance</li>
+                <li>From–To Fare Calculator</li>
+                <li>Student Monthly Pass (₹250)</li>
+              </ul>
+            </div>
+            <div class="arrow-down">↓ Pay via UPI / NCMC</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 4A: Active QR Pass</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Offline-ready scannable QR ticket with 45-min countdown.</div>
+            </div>
+            <div class="arrow-down">↓ Tap Top-up</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 4B: NCMC Recharge</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Instant ₹100 / ₹200 / ₹500 digital wallet top-up.</div>
+            </div>
+          </div>
+
+          <!-- Col 5: SOS & Help -->
+          <div class="flow-col">
+            <div style="font-size:11px; font-weight:800; color:#fca5a5;">TAB 5 · SAFETY &amp; SUPPORT</div>
+            <div class="flow-node">
+              <strong style="font-size:13px;">🛡️ SOS &amp; Help Desk</strong>
+              <ul style="margin:6px 0 0; padding-left:15px; font-size:11px; color:#475569; line-height:1.45;">
+                <li>One-Tap Women's SOS</li>
+                <li>Grievance &amp; Lost-Found</li>
+                <li>PM-eBus Fleet &amp; Fare Info</li>
+              </ul>
+            </div>
+            <div class="arrow-down" style="color:#fca5a5;">↓ Tap SOS (Header / Tab)</div>
+            <div class="flow-node-sub" style="border-color:#f87171; background:rgba(239,68,68,0.16);">
+              <strong style="font-size:12px;">Landing 5A: SOS Dispatch</strong>
+              <div style="font-size:10.5px; color:#fee2e2; margin-top:3px;">Shares live GPS + Bus ID with 112 &amp; VMC Command Center.</div>
+            </div>
+            <div class="arrow-down">↓ Tap Report Issue</div>
+            <div class="flow-node-sub">
+              <strong style="font-size:12px;">Landing 5B: Ticket #VMC</strong>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Logs skipped stop, AC fault, or lost item report.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-footer">
+        <span>Vadodara Municipal Corporation (VMC) · PM-eBus Sewa Research Prototype</span>
+        <span>Navigation Principle: Shallow Hierarchy · Zero Dead Ends · Offline Timetable Fallback</span>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 02: HOME SCREEN ==================== -->
+    <section class="board" id="board-2">
+      <div class="b-header">
+        <div>
+          <div class="b-kicker">TAB 1 · ENTRY SCREEN &amp; NEARBY DISCOVERY</div>
+          <h1 class="b-title">Home Page: Trip Planner, Live Vadodara Map &amp; Nearby Stops</h1>
+        </div>
+        <div class="b-badge-group">
+          <span class="b-pill">Ref: Chalo Home + Mo Bus Stop Radar</span>
+          <span class="b-pill b-pill-accent">CARD 02 / 08</span>
+        </div>
+      </div>
+
+      <div class="b-main">
+        <div class="mockup-stage">
+          <span class="pin" style="top:42px; right:52px;">1</span>
+          <span class="pin" style="top:138px; left:52px;">2</span>
+          <span class="pin" style="top:292px; left:52px;">3</span>
+          <span class="pin" style="top:444px; right:52px;">4</span>
+          <span class="pin" style="top:548px; left:52px;">5</span>
+
+          <div class="device">
+            <div class="screen">
+              <div class="s-status"><span>09:41</span><div class="s-island"></div><span>5G · 88%</span></div>
+              <div class="s-header">
+                <div style="display:flex; align-items:center; gap:7px;">
+                  <div style="width:26px; height:26px; border-radius:8px; background:rgba(255,255,255,0.2); display:grid; place-items:center;">⚡</div>
+                  <div>
+                    <div style="font-size:13px; font-weight:800;">VadoBus</div>
+                    <div style="font-size:9px; opacity:0.9;">Vadodara PM-eBus Sewa</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:4px; align-items:center;">
+                  <span style="background:#fff; color:#0f766e; font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:999px;">EN | ગુજ</span>
+                  <span style="background:#ef4444; color:#fff; font-size:8.5px; font-weight:800; padding:2px 7px; border-radius:999px;">SOS</span>
+                </div>
+              </div>
+
+              <div class="s-body">
+                <div class="ui-card">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <strong style="font-size:11px;">🧭 Where do you want to go?</strong>
+                    <span class="ui-pill p-eco">PM-eBus Live</span>
+                  </div>
+                  <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:5px 8px; font-size:10px; font-weight:600; margin-bottom:4px;">🟢 Sayajiganj (Jan Mahel)</div>
+                  <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:5px 8px; font-size:10px; font-weight:600; margin-bottom:6px;">🟠 Ajwa (Ajwa Garden)</div>
+                  <div style="background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; text-align:center; border-radius:8px; padding:6px; font-size:10.5px; font-weight:700;">Find e-Buses →</div>
+                </div>
+
+                <div class="ui-card" style="padding:0; overflow:hidden; position:relative;">
+                  <svg viewBox="0 0 320 128" style="width:100%; height:118px; display:block; background:#e6f4f1;">
+                    <path d="M 162 0 C 154 40, 178 75, 155 128" fill="none" stroke="#93c5fd" stroke-width="7" opacity="0.7" />
+                    <polyline points="155,66 105,60 40,52" fill="none" stroke="#dc2626" stroke-width="2.6" />
+                    <polyline points="155,66 142,35 95,12" fill="none" stroke="#0d9488" stroke-width="2.6" />
+                    <polyline points="155,66 175,32 215,10" fill="none" stroke="#ea580c" stroke-width="2.6" />
+                    <polyline points="155,66 230,45 295,24" fill="none" stroke="#0284c7" stroke-width="2.6" />
+                    <polyline points="155,66 95,94 30,114" fill="none" stroke="#7c3aed" stroke-width="2.6" />
+                    <polyline points="155,66 168,100 168,122" fill="none" stroke="#0f172a" stroke-width="2.6" />
+                    <circle cx="155" cy="66" r="6" fill="#0f172a" stroke="#fff" stroke-width="2" />
+                    <text x="155" y="57" font-size="7.5" font-weight="800" text-anchor="middle">Jan Mahel</text>
+                    <rect x="195" y="42" width="14" height="10" rx="2.5" fill="#0284c7" stroke="#fff" stroke-width="1"/>
+                    <text x="202" y="49.5" font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+                    <rect x="92" y="54" width="14" height="10" rx="2.5" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+                    <text x="99" y="61.5" font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+                  </svg>
+                  <span style="position:absolute; top:6px; left:6px; background:rgba(255,255,255,0.92); padding:2px 7px; border-radius:999px; font-size:8.5px; font-weight:700;">📍 Hub: Sayajiganj</span>
+                  <span style="position:absolute; top:6px; right:6px; background:rgba(255,255,255,0.92); padding:2px 7px; border-radius:999px; font-size:8.5px; font-weight:700; color:#0f766e;">⚡ 6 Corridors Live</span>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center; font-size:8.5px; font-weight:700;">
+                  <div class="ui-card" style="padding:6px 2px;">🚌<br/>6 Routes</div>
+                  <div class="ui-card" style="padding:6px 2px;">🚏<br/>91 Stops</div>
+                  <div class="ui-card" style="padding:6px 2px;">🎫<br/>Ticket</div>
+                  <div class="ui-card" style="padding:6px 2px;">💳<br/>NCMC</div>
+                </div>
+
+                <div class="ui-card" style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                    <strong style="font-size:10.5px;">📍 Nearby Bus Stops (≤ 500 m)</strong>
+                    <span style="font-size:9px; color:#0f766e; font-weight:700;">All 91</span>
+                  </div>
+                  <div style="background:#f8fafc; border-radius:9px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <div>
+                      <div style="font-size:10.5px; font-weight:800;">Sayajiganj (Jan Mahel)</div>
+                      <div style="font-size:8.5px; color:#64748b;">🚶 2 min (140 m) · Routes 1–6</div>
+                    </div>
+                    <strong style="font-size:11.5px; color:#16a34a;">4 min</strong>
+                  </div>
+                  <div style="background:#f8fafc; border-radius:9px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                      <div style="font-size:10.5px; font-weight:800;">Kala Ghoda</div>
+                      <div style="font-size:8.5px; color:#64748b;">🚶 5 min (420 m) · Routes 1–6</div>
+                    </div>
+                    <strong style="font-size:11.5px; color:#16a34a;">6 min</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s-nav">
+                <div class="on"><span>🏠</span>Home</div>
+                <div><span>🚌</span>Routes</div>
+                <div><span>📍</span>Stops</div>
+                <div><span>🎫</span>Tickets</div>
+                <div><span>🛡️</span>SOS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-col">
+          <div class="flow-banner">
+            <strong style="font-size:12.5px; color:#0f766e;">HOME SCREEN DESIGN OBJECTIVE</strong>
+            <div style="font-size:13px; margin-top:4px; line-height:1.5;">
+              Eliminate guesswork for first-time Vadodara bus riders: within <strong>2 seconds of opening</strong>, commuters see how to plan a trip, live e-buses nearby, and their closest stop's next arrival.
+            </div>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">1</span> Multilingual &amp; SOS Header</div>
+              <div class="c-body">Instant <strong>EN / ગુજરાતી / हिन्दी</strong> switch for local inclusivity plus persistent red SOS panic trigger.</div>
+              <div class="c-land">➔ Lands on: Tab 5 Safety SOS Dispatch</div>
+            </div>
+
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">2</span> Landmark Trip Planner</div>
+              <div class="c-body">Search across all <strong>91 official stops</strong> (e.g., Sayajiganj to Ajwa Garden or Padra) without memorizing route numbers.</div>
+              <div class="c-land">➔ Lands on: Trip Comparison Results (Card 03)</div>
+            </div>
+
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">3</span> Live 6-Corridor Radial Map</div>
+              <div class="c-body">Plots all 6 official routes radiating from Sayajiganj (Sindhrot, Nandesari, Manjusar, Ajwa, Padra, Por GIDC).</div>
+              <div class="c-land">➔ Lands on: Stop Arrival Board (Card 06)</div>
+            </div>
+
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">4</span> 1-Tap Quick Actions</div>
+              <div class="c-body">Direct shortcuts to All Routes, Bus Stops, QR Ticket, and Vadodara NCMC Wallet balance.</div>
+              <div class="c-land">➔ Lands on: Respective Primary Tabs</div>
+            </div>
+
+            <div class="callout-card" style="grid-column:span 2;">
+              <div class="c-head"><span class="c-num">5</span> Nearby Bus Stops Radar (Mo Bus + Chalo Hybrid)</div>
+              <div class="c-body">Auto-detects stops within 500 m, displays walking time (2 min), next arriving e-bus ETA (4 min), and color-coded crowd indicator before leaving home.</div>
+              <div class="c-land">➔ Tapping any stop opens its Live Departure Board · Tapping bottom tabs switches modules</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-footer">
+        <span>Screen Size: 390 × 812 px Mobile Frame · Minimum Tap Target: 48 × 48 px</span>
+        <span>PM-eBus Alignment: ITMS GPS Tracking + Multilingual Civic Accessibility</span>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 03: TRIP PLANNER RESULTS ==================== -->
+    <section class="board" id="board-3">
+      <div class="b-header">
+        <div>
+          <div class="b-kicker">LANDING PAGE 1 · JOURNEY COMPARISON FLOW</div>
+          <h1 class="b-title">Home ➔ Trip Planner Results (Sayajiganj to Ajwa Garden)</h1>
+        </div>
+        <div class="b-badge-group">
+          <span class="b-pill">Ref: Mo Bus Journey Planner + One Delhi</span>
+          <span class="b-pill b-pill-accent">CARD 03 / 08</span>
+        </div>
+      </div>
+
+      <div class="b-main" style="grid-template-columns: 620px 1fr;">
+        <div class="dual-devices">
+          <!-- Mini Source Screen -->
+          <div style="text-align:center;">
+            <div style="font-size:11px; font-weight:800; color:#64748b; margin-bottom:8px;">STEP 1: HOME SEARCH</div>
+            <div class="device device-sm" style="width:240px; height:490px; opacity:0.92;">
+              <div class="screen">
+                <div class="s-status"><span>09:41</span><span>5G</span></div>
+                <div class="s-header" style="padding:7px 10px;">
+                  <strong style="font-size:11px;">VadoBus Home</strong>
+                </div>
+                <div class="s-body" style="padding:8px;">
+                  <div class="ui-card" style="border:2px solid #ea580c;">
+                    <div style="font-size:9.5px; font-weight:800; margin-bottom:4px;">From: Sayajiganj (Jan Mahel)</div>
+                    <div style="font-size:9.5px; font-weight:800; margin-bottom:6px;">To: Ajwa (Ajwa Garden)</div>
+                    <div style="background:#0d9488; color:#fff; text-align:center; padding:6px; border-radius:7px; font-size:9.5px; font-weight:800;">Tap "Find e-Buses"</div>
+                  </div>
+                  <div class="ui-card" style="flex:1; background:#e6f4f1; display:grid; place-items:center; font-size:10px; font-weight:700; color:#0f766e;">
+                    6-Corridor Radial Map
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:30px; font-weight:800; color:#0d9488;">➔</div>
+
+          <!-- Landing Results Screen -->
+          <div style="text-align:center; position:relative;">
+            <div style="font-size:11px; font-weight:800; color:#0f766e; margin-bottom:8px;">STEP 2: LANDING RESULTS</div>
+            <div class="device device-sm" style="width:300px; height:610px;">
+              <div class="screen" style="text-align:left;">
+                <div class="s-status"><span>09:41</span><div class="s-island"></div><span>5G · 88%</span></div>
+                <div class="s-header">
+                  <strong style="font-size:11.5px;">← Sayajiganj → Ajwa Garden</strong>
+                  <span style="font-size:9px; background:rgba(255,255,255,0.2); padding:2px 6px; border-radius:999px;">Direct</span>
+                </div>
+                <div class="s-body">
+                  <div class="ui-card" style="border:1.5px solid #0284c7; background:#f0f9ff;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                      <div style="display:flex; gap:6px; align-items:center;">
+                        <span style="background:#0284c7; color:#fff; font-weight:800; font-size:11px; padding:4px 9px; border-radius:7px;">4</span>
+                        <div>
+                          <div style="font-size:10.5px; font-weight:800;">Sayajiganj → Ajwa Garden</div>
+                          <div style="font-size:8.5px; color:#475569;">9m Midi AC · 27.80 km · 80m ride</div>
+                        </div>
+                      </div>
+                      <div style="text-align:right;">
+                        <div style="font-size:12px; font-weight:800; color:#16a34a;">6 min</div>
+                        <div style="font-size:10px; font-weight:800;">₹30</div>
+                      </div>
+                    </div>
+                    <div style="background:#fff; padding:4px 6px; border-radius:6px; font-size:8.5px; margin-bottom:5px;">
+                      <strong>Next Dep:</strong> 6:00 AM · 6:20 AM · 3:45 PM · 4:00 PM
+                    </div>
+                    <div style="display:flex; justify-content:space-between; border-top:1px dashed #cbd5e1; padding-top:5px; font-size:8.5px;">
+                      <span>🚶 2m walk · 22 stops</span>
+                      <span class="ui-pill p-grn">● Seats Available</span>
+                    </div>
+                  </div>
+
+                  <div class="ui-card" style="background:#f8fafc;">
+                    <strong style="font-size:10px;">🔄 Cross-Corridor Hub Transfer</strong>
+                    <div style="font-size:9px; color:#475569; margin-top:3px; line-height:1.45;">
+                      Traveling <strong>Padra → Ajwa</strong>? Planner automatically connects <strong>Route 5 → Sayajiganj Hub → Route 4</strong> with combined km &amp; fare.
+                    </div>
+                  </div>
+                </div>
+                <div class="s-nav">
+                  <div class="on"><span>🏠</span>Home</div>
+                  <div><span>🚌</span>Routes</div>
+                  <div><span>📍</span>Stops</div>
+                  <div><span>🎫</span>Tickets</div>
+                  <div><span>🛡️</span>SOS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-col">
+          <div class="flow-banner">
+            <strong style="font-size:12.5px; color:#0f766e;">WHAT THIS SCREEN SOLVES</strong>
+            <div style="font-size:13px; margin-top:4px; line-height:1.5;">
+              Commuters pick any pair of the <strong>91 official Vadodara stops</strong>. The app computes exact distance (km), timetable ride duration, stage fare, and next Morning/Afternoon departures—or a 1-transfer hub path via Sayajiganj.
+            </div>
+          </div>
+
+          <div class="callout-card">
+            <div class="c-head"><span class="c-num">1</span> Transparent Cost &amp; Time Breakdown</div>
+            <div class="c-body">Displays <strong>Walking Time (2 min) + Distance (27.80 km) + Ride Time (80 min) + Exact Stage Fare (₹30)</strong> plus exact departure times.</div>
+          </div>
+
+          <div class="callout-card">
+            <div class="c-head"><span class="c-num">2</span> Cross-Corridor Hub Transfer</div>
+            <div class="c-body">Because all 6 official Vadodara routes radiate from <strong>Sayajiganj (Jan Mahel)</strong>, commuters traveling across corridors get automatic 1-transfer guidance.</div>
+            <div class="c-land">➔ Tapping any result card lands on Route Live Stopper (Card 05)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-footer">
+        <span>Flow Path: Home Screen ➔ Trip Results ➔ Route Live Timeline</span>
+        <span>PM-eBus Sewa Vadodara · Dynamic ITMS ETA Engine</span>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 04: ROUTES DIRECTORY & TIMETABLE ==================== -->
+    <section class="board" id="board-4">
+      <div class="b-header">
+        <div>
+          <div class="b-kicker">TAB 2 · OFFICIAL 6 ROUTES &amp; SHIFT TIMETABLES</div>
+          <h1 class="b-title">Routes &amp; Timings Directory (All 6 Vadodara PM-eBus Routes)</h1>
+        </div>
+        <div class="b-badge-group">
+          <span class="b-pill">Ref: Chalo Route Search + Mo Bus Schedule</span>
+          <span class="b-pill b-pill-accent">CARD 04 / 08</span>
+        </div>
+      </div>
+
+      <div class="b-main">
+        <div class="mockup-stage">
+          <span class="pin" style="top:90px; left:48px;">1</span>
+          <span class="pin" style="top:148px; right:48px;">2</span>
+          <span class="pin" style="top:265px; left:48px;">3</span>
+          <span class="pin" style="top:395px; right:48px;">4</span>
+
+          <div class="device">
+            <div class="screen">
+              <div class="s-status"><span>09:41</span><div class="s-island"></div><span>5G · 88%</span></div>
+              <div class="s-header"><strong style="font-size:13px;">🚌 Vadodara e-Bus Routes</strong><span style="font-size:10px;">6 Active Corridors</span></div>
+              <div class="s-body">
+                <div class="ui-card" style="padding:7px 9px;">
+                  <div style="background:#f1f5f9; border-radius:8px; padding:6px 8px; font-size:10px; color:#475569; font-weight:600;">🔍 Search route (1–6) or stop (Ajwa, Padra, Gotri)</div>
+                </div>
+                <div style="display:flex; gap:5px; font-size:9px; font-weight:700;">
+                  <span style="background:#0f766e; color:#fff; padding:4px 9px; border-radius:999px;">All (6)</span>
+                  <span style="background:#fff; border:1px solid #cbd5e1; padding:4px 8px; border-radius:999px;">12m Std</span>
+                  <span style="background:#fff; border:1px solid #cbd5e1; padding:4px 8px; border-radius:999px;">9m Midi</span>
+                </div>
+
+                <div class="ui-card" style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; gap:8px; align-items:center;">
+                    <span style="background:#dc2626; color:#fff; font-weight:800; padding:6px 11px; border-radius:9px; font-size:11px;">1</span>
+                    <div>
+                      <div style="font-size:10px; font-weight:800;">Sayajiganj ↔ Sindhrot Bridge</div>
+                      <div style="font-size:8.5px; color:#64748b;">25.75 km · 16 stops · 34 trips/dir</div>
+                      <span class="ui-pill p-slt">06:00 AM–09:30 PM</span> <span class="ui-pill p-eco">₹5–₹30</span>
+                    </div>
+                  </div>
+                  <strong style="font-size:11px; color:#16a34a;">4m ›</strong>
+                </div>
+
+                <div class="ui-card" style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; gap:8px; align-items:center;">
+                    <span style="background:#0d9488; color:#fff; font-weight:800; padding:6px 11px; border-radius:9px; font-size:11px;">2</span>
+                    <div>
+                      <div style="font-size:10px; font-weight:800;">Sayajiganj ↔ Nandesari (Ranoli)</div>
+                      <div style="font-size:8.5px; color:#64748b;">22.65 km · 17 stops · 37 trips/dir</div>
+                      <span class="ui-pill p-slt">06:00 AM–08:30 PM</span> <span class="ui-pill p-eco">₹5–₹25</span>
+                    </div>
+                  </div>
+                  <strong style="font-size:11px; color:#16a34a;">5m ›</strong>
+                </div>
+
+                <div class="ui-card" style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; gap:8px; align-items:center;">
+                    <span style="background:#ea580c; color:#fff; font-weight:800; padding:6px 11px; border-radius:9px; font-size:11px;">3</span>
+                    <div>
+                      <div style="font-size:10px; font-weight:800;">Sayajiganj ↔ Manjusar GIDC</div>
+                      <div style="font-size:8.5px; color:#64748b;">34.49 km · 18 stops · 37 trips/dir</div>
+                      <span class="ui-pill p-slt">06:00 AM–08:00 PM</span> <span class="ui-pill p-eco">₹5–₹30</span>
+                    </div>
+                  </div>
+                  <strong style="font-size:11px; color:#16a34a;">3m ›</strong>
+                </div>
+
+                <div class="ui-card" style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; gap:8px; align-items:center;">
+                    <span style="background:#0284c7; color:#fff; font-weight:800; padding:6px 11px; border-radius:9px; font-size:11px;">4</span>
+                    <div>
+                      <div style="font-size:10px; font-weight:800;">Sayajiganj ↔ Ajwa Garden</div>
+                      <div style="font-size:8.5px; color:#64748b;">27.80 km · 22 stops · 26 trips/dir</div>
+                      <span class="ui-pill p-slt">06:00 AM–09:05 PM</span> <span class="ui-pill p-eco">₹5–₹30</span>
+                    </div>
+                  </div>
+                  <strong style="font-size:11px; color:#16a34a;">6m ›</strong>
+                </div>
+              </div>
+              <div class="s-nav">
+                <div><span>🏠</span>Home</div>
+                <div class="on"><span>🚌</span>Routes</div>
+                <div><span>📍</span>Stops</div>
+                <div><span>🎫</span>Tickets</div>
+                <div><span>🛡️</span>SOS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-col">
+          <div class="callout-grid">
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">1</span> Dual-Mode Route Search</div>
+              <div class="c-body">Search across Routes <strong>1–6</strong> (plus Routes 5 Padra &amp; 6 Por GIDC) by route number or any stop in English/ગુજરાતી.</div>
+            </div>
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">2</span> PM-eBus Fleet Size Filters</div>
+              <div class="c-body">Filters between <strong>12m Standard</strong> (Manjusar, Padra, Por GIDC) and <strong>9m Midi</strong> (Sindhrot, Nandesari, Ajwa) corridors.</div>
+            </div>
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">3</span> Exact Distance &amp; Shift Spans</div>
+              <div class="c-body">Every route displays exact km (22.44–34.49 km), total daily trips, and VMC stage fare band (<strong>₹5–₹30</strong>).</div>
+              <div class="c-land">➔ Tap any route to open Stop-by-Stop Timings (Card 05)</div>
+            </div>
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">4</span> Morning &amp; Afternoon Shift Grids</div>
+              <div class="c-body">Every trip from the official VMC PDF timetables is cached offline for instant morning &amp; afternoon lookup.</div>
+            </div>
+          </div>
+
+          <!-- Floating Timetable Preview Card -->
+          <div class="callout-card" style="background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; border:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong style="font-size:13px; color:#5eead4;">🕒 OFFICIAL TIMETABLE MATRIX PREVIEW (ROUTE 1 · SAYAJIGANJ → SINDHROT)</strong>
+              <span class="ui-pill p-eco">Cached Offline</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; font-size:11px;">
+              <div style="background:rgba(255,255,255,0.08); padding:9px 11px; border-radius:10px;">
+                <div style="color:#94a3b8; font-weight:800; font-size:9.5px;">☀️ MORNING SHIFT (17 TRIPS · 6:00 AM – 11:20 AM)</div>
+                <div style="margin-top:4px; font-weight:700;">6:00 · 6:20 · 6:40 · 7:00 · 7:20 · 7:40 · 8:00 · 8:20 · 8:40 · 9:00 · 9:20 · 9:40 · 10:00 · 10:20 · 10:40 · 11:00 · 11:20 AM</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.08); padding:9px 11px; border-radius:10px;">
+                <div style="color:#94a3b8; font-weight:800; font-size:9.5px;">🌆 AFTERNOON SHIFT (17 TRIPS · 3:00 PM – 9:20 PM)</div>
+                <div style="margin-top:4px; font-weight:700;">3:00 · 3:20 · 3:40 · 4:10 · 4:20 · 5:00 · 6:00 · 6:20 · 6:40 · 7:00 · 7:20 · 7:40 · 8:00 · 8:20 · 8:40 · 9:00 · 9:20 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-footer">
+        <span>Tab 2: Routes Directory ➔ Landing Page 2: Route Detail &amp; Timetable</span>
+        <span>Supports All 6 Primary Vadodara Corridors</span>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 05: ROUTE DETAIL & LIVE TRACKING ==================== -->
+    <section class="board" id="board-5">
+      <div class="b-header">
+        <div>
+          <div class="b-kicker">LANDING PAGE 2 · ROUTE TRACKING &amp; TRIP-WISE TIMINGS</div>
+          <h1 class="b-title">Route 1 Detail: Sayajiganj ↔ Sindhrot Live Stop Stepper</h1>
+        </div>
+        <div class="b-badge-group">
+          <span class="b-pill">Ref: Chalo Live Timeline + Passenger Indicator</span>
+          <span class="b-pill b-pill-accent">CARD 05 / 08</span>
+        </div>
+      </div>
+
+      <div class="b-main">
+        <div class="mockup-stage">
+          <span class="pin" style="top:116px; right:48px;">1</span>
+          <span class="pin" style="top:198px; left:48px;">2</span>
+          <span class="pin" style="top:312px; right:48px;">3</span>
+          <span class="pin" style="top:392px; left:48px;">4</span>
+
+          <div class="device">
+            <div class="screen">
+              <div class="s-status"><span>09:41</span><div class="s-island"></div><span>5G · 88%</span></div>
+              <div class="s-header">
+                <div style="display:flex; align-items:center; gap:7px;">
+                  <strong style="font-size:12px;">←</strong>
+                  <span style="background:#fff; color:#dc2626; font-weight:800; padding:2px 8px; border-radius:6px; font-size:11px;">1</span>
+                  <div>
+                    <div style="font-size:11px; font-weight:800;">Sayajiganj ↔ Sindhrot Bridge</div>
+                    <div style="font-size:8.5px; opacity:0.9;">25.75 km · 9m Midi AC · ₹5–₹30</div>
+                  </div>
+                </div>
+              </div>
+              <div class="s-body">
+                <div class="ui-card" style="background:linear-gradient(135deg,#f0fdfa,#eff6ff);">
+                  <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:700;">
+                    <span>First: 06:00 AM</span><span>Every 20m</span><span>Last: 09:30 PM</span>
+                  </div>
+                  <div style="display:flex; gap:6px; margin-top:6px; font-size:9px; font-weight:700;">
+                    <span style="flex:1; background:#0f766e; color:#fff; text-align:center; padding:4px; border-radius:999px;">Sayajiganj → Sindhrot</span>
+                    <span style="flex:1; background:#fff; border:1px solid #cbd5e1; text-align:center; padding:4px; border-radius:999px;">Sindhrot → Hub</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:5px; font-size:8.5px; font-weight:700;">
+                  <span style="background:#0f766e; color:#fff; padding:4px 8px; border-radius:999px;">📍 Trip 1 (6:00 AM)</span>
+                  <span style="background:#fff; border:1px solid #cbd5e1; padding:4px 8px; border-radius:999px;">🕒 All Shifts</span>
+                  <span style="background:#fff; border:1px solid #cbd5e1; padding:4px 8px; border-radius:999px;">🎫 Ticket</span>
+                </div>
+
+                <div class="ui-card" style="flex:1; padding-left:22px; position:relative;">
+                  <div style="position:absolute; left:13px; top:16px; bottom:16px; width:3px; background:#cbd5e1;"></div>
+
+                  <div style="font-size:9.5px; font-weight:800; margin-bottom:5px; position:relative;">
+                    <span style="position:absolute; left:-13px; top:3px; width:9px; height:9px; border-radius:50%; background:#fff; border:2.5px solid #0d9488;"></span>
+                    1. Sayajiganj (Jan Mahel) <span style="float:right; color:#0f766e;">6:00 AM · ₹5</span>
+                  </div>
+
+                  <div style="font-size:9.5px; font-weight:800; margin-bottom:5px; position:relative;">
+                    <span style="position:absolute; left:-13px; top:3px; width:9px; height:9px; border-radius:50%; background:#fff; border:2.5px solid #0d9488;"></span>
+                    4. Fatehgunj Post Office <span style="float:right; color:#0f766e;">6:08 AM · ₹5</span>
+                  </div>
+
+                  <div style="background:#ecfdf5; border:1.5px solid #10b981; border-radius:9px; padding:5px 8px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:800; color:#065f46;">
+                    <span>🚌 GJ-06-EV-101 (86% Batt)</span>
+                    <span class="ui-pill p-grn">Seats Free</span>
+                  </div>
+
+                  <div style="font-size:9.5px; font-weight:800; margin-bottom:5px; position:relative;">
+                    <span style="position:absolute; left:-13px; top:3px; width:9px; height:9px; border-radius:50%; background:#fff; border:2.5px solid #0d9488;"></span>
+                    10. GMERS Hospital (Gotri) <span style="float:right; color:#0f766e;">6:30 AM · ₹15</span>
+                  </div>
+
+                  <div style="font-size:9.5px; font-weight:800; margin-bottom:5px; position:relative;">
+                    <span style="position:absolute; left:-13px; top:3px; width:9px; height:9px; border-radius:50%; background:#fff; border:2.5px solid #0d9488;"></span>
+                    12. Sevasi Village / Vav <span style="float:right; color:#0f766e;">6:43 AM · ₹15</span>
+                  </div>
+
+                  <div style="font-size:9.5px; font-weight:800; margin-bottom:5px; position:relative;">
+                    <span style="position:absolute; left:-13px; top:3px; width:9px; height:9px; border-radius:50%; background:#fff; border:2.5px solid #0d9488;"></span>
+                    14. Sherkhi Village <span style="float:right; color:#0f766e;">7:01 AM · ₹20</span>
+                  </div>
+
+                  <div style="font-size:9.5px; font-weight:800; position:relative;">
+                    <span style="position:absolute; left:-13px; top:3px; width:9px; height:9px; border-radius:50%; background:#fff; border:2.5px solid #ea580c;"></span>
+                    16. Sindhrot Bridge (25.75 km) <span style="float:right; color:#0f766e;">7:14 AM · ₹30</span>
+                  </div>
+                </div>
+              </div>
+              <div class="s-nav">
+                <div><span>🏠</span>Home</div>
+                <div class="on"><span>🚌</span>Routes</div>
+                <div><span>📍</span>Stops</div>
+                <div><span>🎫</span>Tickets</div>
+                <div><span>🛡️</span>SOS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-col">
+          <div class="flow-banner">
+            <strong style="font-size:12.5px; color:#0f766e;">FAMILIAR TRAIN-STYLE VERTICAL TRACKER</strong>
+            <div style="font-size:13px; margin-top:4px; line-height:1.5;">
+              Indian mid-sized city commuters already intuitively read vertical route timelines (from rail tracking apps). Showing the live e-bus right between stops removes map-reading confusion.
+            </div>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">1</span> Upward / Return Direction Switch</div>
+              <div class="c-body">Flips both stop order and shift timetables between <em>Sayajiganj → Sindhrot</em> and <em>Sindhrot → Sayajiganj</em>.</div>
+            </div>
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">2</span> Trip Selector + Full Shift Schedule</div>
+              <div class="c-body">Pick any Morning or Afternoon trip (e.g., Trip 1 at 6:00 AM) to see exact stop-by-stop arrival times across all 16 stops.</div>
+              <div class="c-land">➔ "Ticket" pre-fills Route 1 in Tab 4</div>
+            </div>
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">3</span> Live Bus + EV Battery + Crowd</div>
+              <div class="c-body">Displays exact bus registration (<code>GJ-06-EV-101</code>), battery SoC (<code>86%</code>), and real-time seat availability.</div>
+            </div>
+            <div class="callout-card">
+              <div class="c-head"><span class="c-num">4</span> Exact Stop Timing + Km Stage Fare</div>
+              <div class="c-body">Shows exact scheduled arrival time (<code>6:30 AM</code> at GMERS Gotri) and stage fare (<code>₹15</code>) beside every stop.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-footer">
+        <span>Reached From: Trip Planner Results OR Routes Directory</span>
+        <span>PM-eBus Telemetry: Live GPS + EV State-of-Charge + Crowd Sensor</span>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 06: BUS STOPS & ARRIVAL BOARD ==================== -->
+    <section class="board" id="board-6">
+      <div class="b-header">
+        <div>
+          <div class="b-kicker">TAB 3 &amp; LANDING PAGE 3 · STOP-LEVEL INTELLIGENCE</div>
+          <h1 class="b-title">91 Stops Directory ➔ Nizampura Depot Scheduled Arrival Board</h1>
+        </div>
+        <div class="b-badge-group">
+          <span class="b-pill">Ref: Mo Bus Nearby Stop + Digital Station Board</span>
+          <span class="b-pill b-pill-accent">CARD 06 / 08</span>
+        </div>
+      </div>
+
+      <div class="b-main" style="grid-template-columns: 620px 1fr;">
+        <div class="dual-devices">
+          <div style="text-align:center;">
+            <div style="font-size:11px; font-weight:800; color:#64748b; margin-bottom:8px;">TAB 3: STOPS LIST</div>
+            <div class="device device-sm" style="width:255px; height:520px;">
+              <div class="screen" style="text-align:left;">
+                <div class="s-status"><span>09:41</span><span>5G</span></div>
+                <div class="s-header"><strong style="font-size:11.5px;">📍 91 Vadodara Stops</strong></div>
+                <div class="s-body">
+                  <div class="ui-card" style="padding:6px 8px; font-size:9.5px; color:#64748b;">🔍 Search English or ગુજરાતી...</div>
+                  <div class="ui-card">
+                    <div style="font-size:10px; font-weight:800;">Sayajiganj (Jan Mahel)</div>
+                    <div style="font-size:8.5px; color:#64748b;">Central Hub · Routes 1–6</div>
+                  </div>
+                  <div class="ui-card" style="border:1.5px solid #ea580c; background:#fff7ed;">
+                    <div style="font-size:10px; font-weight:800;">Nizampura Depot ➔</div>
+                    <div style="font-size:8.5px; color:#64748b;">નિઝામપુરા ડેપો · North</div>
+                    <span class="ui-pill p-eco">Route 2</span> <span class="ui-pill p-eco">Route 3</span>
+                  </div>
+                  <div class="ui-card">
+                    <div style="font-size:10px; font-weight:800;">GMERS Hospital (Gotri)</div>
+                    <div style="font-size:8.5px; color:#64748b;">ગોત્રી હોસ્પિટલ · Route 1</div>
+                  </div>
+                  <div class="ui-card">
+                    <div style="font-size:10px; font-weight:800;">Karelibaug Water Tank</div>
+                    <div style="font-size:8.5px; color:#64748b;">કારેલીબાગ ટાંકી · Route 4</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:30px; font-weight:800; color:#0d9488;">➔</div>
+
+          <div style="text-align:center;">
+            <div style="font-size:11px; font-weight:800; color:#0f766e; margin-bottom:8px;">LANDING: STOP ARRIVAL BOARD</div>
+            <div class="device device-sm" style="width:295px; height:600px;">
+              <div class="screen" style="text-align:left;">
+                <div class="s-status"><span>09:41</span><div class="s-island"></div><span>5G · 88%</span></div>
+                <div class="s-header">
+                  <div>
+                    <div style="font-size:11.5px; font-weight:800;">← Nizampura Depot</div>
+                    <div style="font-size:8.5px; opacity:0.9;">નિઝામપુરા ડેપો · ST &amp; City Hub</div>
+                  </div>
+                </div>
+                <div class="s-body">
+                  <div class="ui-card">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                      <strong style="font-size:10px;">🚏 Stop Amenities</strong>
+                      <span class="ui-pill p-eco">North Hub</span>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+                      <span class="ui-pill p-slt">✓ PM-eBus Depot</span>
+                      <span class="ui-pill p-slt">✓ NCMC Kiosk</span>
+                      <span class="ui-pill p-slt">✓ EV Charging</span>
+                    </div>
+                    <div style="background:#0d9488; color:#fff; text-align:center; padding:6px; border-radius:8px; font-size:9.5px; font-weight:700;">🧭 Walking Guide to Stop</div>
+                  </div>
+
+                  <div class="ui-card" style="flex:1;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:7px;">
+                      <strong style="font-size:10px;">📺 Scheduled Departures Here</strong>
+                      <span class="ui-pill p-grn">AM &amp; PM</span>
+                    </div>
+                    <div style="background:#f8fafc; border-radius:9px; padding:7px; margin-bottom:6px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="background:#0d9488; color:#fff; font-weight:800; padding:2px 7px; border-radius:6px; font-size:9.5px;">Route 2 · Nandesari</span>
+                        <strong style="color:#16a34a; font-size:10px;">22.65 km</strong>
+                      </div>
+                      <div style="font-size:8.5px; color:#475569; margin-top:4px;">☀️ 6:22 · 6:42 · 7:02 AM | 🌆 2:12 · 2:32 PM</div>
+                    </div>
+
+                    <div style="background:#f8fafc; border-radius:9px; padding:7px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="background:#ea580c; color:#fff; font-weight:800; padding:2px 7px; border-radius:6px; font-size:9.5px;">Route 3 · Manjusar GIDC</span>
+                        <strong style="color:#16a34a; font-size:10px;">34.49 km</strong>
+                      </div>
+                      <div style="font-size:8.5px; color:#475569; margin-top:4px;">☀️ 6:18 · 6:38 · 6:58 AM | 🌆 2:38 · 2:58 PM</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="s-nav">
+                  <div><span>🏠</span>Home</div>
+                  <div><span>🚌</span>Routes</div>
+                  <div class="on"><span>📍</span>Stops</div>
+                  <div><span>🎫</span>Tickets</div>
+                  <div><span>🛡️</span>SOS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-col">
+          <div class="flow-banner">
+            <strong style="font-size:12.5px; color:#0f766e;">AIRPORT-STYLE STOP DEPARTURE BOARD</strong>
+            <div style="font-size:13px; margin-top:4px; line-height:1.5;">
+              Commuters standing at a Vadodara junction (e.g., Fatehgunj Circle or Mandvi) don't always want to search by route—they want to see <strong>every bus arriving at that stop right now</strong>.
+            </div>
+          </div>
+
+          <div class="callout-card">
+            <div class="c-head"><span class="c-num">1</span> Stop Amenities &amp; Accessibility</div>
+            <div class="c-body">Shows PM-eBus Segment B (GUMI) stop upgrades: <strong>Covered Shelter, Digital ETA Board, Wheelchair Ramp, NCMC Kiosk, and Last-Mile Auto Stand</strong>.</div>
+          </div>
+
+          <div class="callout-card">
+            <div class="c-head"><span class="c-num">2</span> Shortest Walking Guidance</div>
+            <div class="c-body">Guides first-time visitors with landmark cues (<em>"Near MSU Science &amp; Rosary Gate"</em>) and walking time.</div>
+            <div class="c-land">➔ Tapping any arriving bus opens its Live Route Tracker (Card 05)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-footer">
+        <span>Reached From: Home Map Pins OR Tab 3 Stops Directory</span>
+        <span>PM-eBus Segment B (GUMI): Upgraded Bus Stops &amp; Last-Mile Integration</span>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 07: TICKETING & NCMC ==================== -->
+    <section class="board" id="board-7">
+      <div class="b-header">
+        <div>
+          <div class="b-kicker">TAB 4 &amp; LANDING PAGE 4 · AUTOMATED FARE COLLECTION</div>
+          <h1 class="b-title">Digital QR Ticketing &amp; Vadodara NCMC Mobility Pass</h1>
+        </div>
+        <div class="b-badge-group">
+          <span class="b-pill">Ref: Chalo Mobile Pass + Mo Bus QR Ticket</span>
+          <span class="b-pill b-pill-accent">CARD 07 / 08</span>
+        </div>
+      </div>
+
+      <div class="b-main" style="grid-template-columns: 620px 1fr;">
+        <div class="dual-devices">
+          <!-- Screen 1: Ticket Builder -->
+          <div style="text-align:center;">
+            <div style="font-size:11px; font-weight:800; color:#64748b; margin-bottom:8px;">TAB 4: FARE &amp; CHECKOUT</div>
+            <div class="device device-sm" style="width:280px; height:570px;">
+              <div class="screen" style="text-align:left;">
+                <div class="s-status"><span>09:41</span><span>5G</span></div>
+                <div class="s-header"><strong style="font-size:12px;">🎫 Tickets &amp; NCMC Pass</strong></div>
+                <div class="s-body">
+                  <div class="ui-card" style="background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; border:none;">
+                    <div style="font-size:8.5px; opacity:0.75;">NATIONAL COMMON MOBILITY CARD</div>
+                    <div style="font-size:13px; font-weight:800; margin:2px 0 8px;">Vadodara NCMC Pass</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <strong style="font-size:17px;">₹240.00</strong>
+                      <span style="background:#14b8a6; padding:4px 8px; border-radius:7px; font-size:9px; font-weight:800;">+ Add ₹100</span>
+                    </div>
+                  </div>
+                  <div class="ui-card">
+                    <strong style="font-size:10.5px;">Quick Mobile QR Ticket</strong>
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:5px 7px; font-size:9.5px; margin:5px 0;">🚌 Route 5: Sayajiganj → Padra</div>
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:5px 7px; font-size:9.5px; margin-bottom:5px;">🟢 From: Sayajiganj (0.00 km)</div>
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:7px; padding:5px 7px; font-size:9.5px; margin-bottom:7px;">🟠 To: Padra (23.02 km)</div>
+                    <div style="display:flex; gap:5px; margin-bottom:7px; font-size:9px; font-weight:700;">
+                      <span style="flex:1; background:#0f766e; color:#fff; text-align:center; padding:4px; border-radius:999px;">Pay via UPI</span>
+                      <span style="flex:1; background:#f1f5f9; text-align:center; padding:4px; border-radius:999px;">NCMC Wallet</span>
+                    </div>
+                    <div style="background:#0d9488; color:#fff; text-align:center; padding:7px; border-radius:8px; font-size:10px; font-weight:800;">Pay ₹25 &amp; Get QR →</div>
+                  </div>
+                  <div class="ui-card" style="background:#f0fdfa;">
+                    <strong style="font-size:9.5px;">🎓 Student Monthly Pass</strong>
+                    <div style="font-size:8.5px; color:#475569; margin-top:2px;">50% VMC Concession · ₹250 / month</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:30px; font-weight:800; color:#0d9488;">➔</div>
+
+          <!-- Screen 2: Active QR Ticket -->
+          <div style="text-align:center;">
+            <div style="font-size:11px; font-weight:800; color:#0f766e; margin-bottom:8px;">LANDING: ACTIVE QR PASS</div>
+            <div class="device device-sm" style="width:280px; height:570px;">
+              <div class="screen" style="text-align:left;">
+                <div class="s-status"><span>09:42</span><span>5G</span></div>
+                <div class="s-header"><strong style="font-size:12px;">← Active Bus Ticket</strong></div>
+                <div class="s-body">
+                  <div style="background:linear-gradient(160deg,#0f766e,#0d9488 55%,#0284c7); color:#fff; border-radius:18px; padding:14px; text-align:center; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                      <span style="background:#fff; color:#0f766e; font-size:9px; font-weight:800; padding:3px 9px; border-radius:999px;">✓ VALID · SHOW TO CONDUCTOR</span>
+                      <div style="font-size:13.5px; font-weight:800; margin-top:10px;">Route 5 · 12m AC e-Bus</div>
+                      <div style="font-size:9.5px; opacity:0.9; margin-top:2px;">Sayajiganj → Padra (23.02 km)</div>
+                    </div>
+                    <div style="background:#fff; border-radius:14px; padding:12px; width:136px; margin:0 auto;">
+                      <svg width="112" height="112" viewBox="0 0 100 100">
+                        <rect width="100" height="100" fill="#fff"/>
+                        <rect x="6" y="6" width="26" height="26" fill="#0f172a"/><rect x="11" y="11" width="16" height="16" fill="#fff"/><rect x="15" y="15" width="8" height="8" fill="#0f172a"/>
+                        <rect x="68" y="6" width="26" height="26" fill="#0f172a"/><rect x="73" y="11" width="16" height="16" fill="#fff"/><rect x="77" y="15" width="8" height="8" fill="#0f172a"/>
+                        <rect x="6" y="68" width="26" height="26" fill="#0f172a"/><rect x="11" y="73" width="16" height="16" fill="#fff"/><rect x="15" y="77" width="8" height="8" fill="#0f172a"/>
+                        <rect x="40" y="12" width="10" height="10" fill="#0f172a"/><rect x="42" y="34" width="16" height="10" fill="#0f172a"/>
+                        <rect x="14" y="44" width="14" height="10" fill="#0f172a"/><rect x="40" y="50" width="12" height="14" fill="#0f172a"/>
+                        <rect x="60" y="44" width="14" height="14" fill="#0f172a"/><rect x="78" y="42" width="12" height="16" fill="#0f172a"/>
+                        <rect x="44" y="70" width="14" height="10" fill="#0f172a"/><rect x="68" y="68" width="16" height="16" fill="#0f172a"/>
+                      </svg>
+                    </div>
+                    <div style="display:flex; justify-content:space-around; border-top:1px solid rgba(255,255,255,0.25); padding-top:8px; font-size:10px;">
+                      <div><div style="opacity:0.75; font-size:8.5px;">PAID</div><strong>₹25 (UPI)</strong></div>
+                      <div><div style="opacity:0.75; font-size:8.5px;">PAX</div><strong>1 Adult</strong></div>
+                      <div><div style="opacity:0.75; font-size:8.5px;">TIMER</div><strong>44:12</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-col">
+          <div class="flow-banner">
+            <strong style="font-size:12.5px; color:#0f766e;">PAPERLESS &amp; CASHLESS FARE COLLECTION</strong>
+            <div style="font-size:13px; margin-top:4px; line-height:1.5;">
+              Directly implements PM-eBus Sewa's <strong>NCMC Automated Fare Collection</strong> mandate while keeping familiar UPI QR ticketing for occasional commuters.
+            </div>
+          </div>
+
+          <div class="callout-card">
+            <div class="c-head"><span class="c-num">1</span> Stage-Based Fare Calculator (₹5 – ₹30)</div>
+            <div class="c-body">Selecting From &amp; To stops automatically computes VMC's pocket-friendly distance fare before payment—no loose change arguments.</div>
+          </div>
+
+          <div class="callout-card">
+            <div class="c-head"><span class="c-num">2</span> Student &amp; Senior Citizen Pass Module</div>
+            <div class="c-body">Dedicated pass card for MSU / Parul University students and senior citizens, supporting digital ID verification.</div>
+          </div>
+
+          <div class="callout-card">
+            <div class="c-head"><span class="c-num">3</span> Offline-Readable QR Validation</div>
+            <div class="c-body">Once generated, the QR ticket stays cached locally with a live validity countdown so commuters can show it to conductors even inside basements or low-signal zones.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-footer">
+        <span>Flow Path: Tickets Tab ➔ UPI / NCMC Checkout ➔ Active Scannable QR Ticket</span>
+        <span>PM-eBus Mandate: National Common Mobility Card (NCMC) Ready</span>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 08: SAFETY SOS & DESIGN SYSTEM ==================== -->
+    <section class="board board-dark" id="board-8">
+      <div class="b-header">
+        <div>
+          <div class="b-kicker">TAB 5 · COMMUTER SAFETY, GRIEVANCE &amp; DESIGN SYSTEM</div>
+          <h1 class="b-title">Safety SOS, Grievance Redressal &amp; UI Design Specifications</h1>
+        </div>
+        <div class="b-badge-group">
+          <span class="b-pill">Ref: Namma BMTC SOS + Mo Bus Feedback</span>
+          <span class="b-pill b-pill-accent">CARD 08 / 08</span>
+        </div>
+      </div>
+
+      <div class="b-main">
+        <div class="mockup-stage">
+          <div class="device">
+            <div class="screen">
+              <div class="s-status"><span>09:41</span><div class="s-island"></div><span>5G · 88%</span></div>
+              <div class="s-header"><strong style="font-size:13px;">🛡️ Safety SOS &amp; Help</strong><span style="font-size:9.5px;">VMC 24×7</span></div>
+              <div class="s-body">
+                <div class="ui-card" style="background:#fef2f2; border:1.5px solid #fca5a5;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                    <strong style="font-size:11px; color:#b91c1c;">🚨 Women's Safety SOS</strong>
+                    <span class="ui-pill p-red">112 · VMC</span>
+                  </div>
+                  <div style="font-size:9.5px; color:#7f1d1d; margin-bottom:7px; line-height:1.4;">
+                    Shares live GPS, current e-Bus ID (GJ-06-EV-104), and route directly with VMC Command Center.
+                  </div>
+                  <div style="background:#dc2626; color:#fff; text-align:center; padding:7px; border-radius:9px; font-size:10px; font-weight:800;">Hold / Tap for Immediate SOS Alert</div>
+                </div>
+
+                <div class="ui-card">
+                  <strong style="font-size:10.5px;">📝 Grievance &amp; Lost-Found</strong>
+                  <div style="display:flex; flex-wrap:wrap; gap:4px; margin:6px 0;">
+                    <span class="ui-pill p-slt">Bus Skipped Stop</span>
+                    <span class="ui-pill p-slt">AC / Display Fault</span>
+                    <span class="ui-pill p-slt">Lost Item</span>
+                  </div>
+                  <div style="border:1px solid #cbd5e1; text-align:center; padding:6px; border-radius:8px; font-size:9.5px; font-weight:700;">Report Issue · Helpline 1800-233-0265</div>
+                </div>
+
+                <div class="ui-card" style="flex:1;">
+                  <strong style="font-size:10.5px;">⚡ Vadodara PM-eBus 6-Corridor Guide</strong>
+                  <ul style="margin:5px 0 0; padding-left:14px; font-size:9px; color:#475569; line-height:1.45;">
+                    <li><strong>R1:</strong> Sayajiganj ↔ Sindhrot (25.75 km)</li>
+                    <li><strong>R2:</strong> Sayajiganj ↔ Nandesari (22.65 km)</li>
+                    <li><strong>R3:</strong> Sayajiganj ↔ Manjusar (34.49 km)</li>
+                    <li><strong>R4–R6:</strong> Ajwa · Padra · Por GIDC</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="s-nav">
+                <div><span>🏠</span>Home</div>
+                <div><span>🚌</span>Routes</div>
+                <div><span>📍</span>Stops</div>
+                <div><span>🎫</span>Tickets</div>
+                <div class="on"><span>🛡️</span>SOS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-col">
+          <div class="callout-card">
+            <div class="c-head" style="color:#5eead4;">🎨 Photoshop-Grade Visual Design System</div>
+            <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:8px;">
+              <div><div style="height:36px; border-radius:9px; background:#0d9488;"></div><div style="font-size:10.5px; font-weight:700; margin-top:4px;">Eco Teal<br/>#0D9488</div></div>
+              <div><div style="height:36px; border-radius:9px; background:#0284c7;"></div><div style="font-size:10.5px; font-weight:700; margin-top:4px;">Transit Blue<br/>#0284C7</div></div>
+              <div><div style="height:36px; border-radius:9px; background:#16a34a;"></div><div style="font-size:10.5px; font-weight:700; margin-top:4px;">Seat Green<br/>#16A34A</div></div>
+              <div><div style="height:36px; border-radius:9px; background:#ea580c;"></div><div style="font-size:10.5px; font-weight:700; margin-top:4px;">Hub Orange<br/>#EA580C</div></div>
+              <div><div style="height:36px; border-radius:9px; background:#dc2626;"></div><div style="font-size:10.5px; font-weight:700; margin-top:4px;">SOS Alert<br/>#DC2626</div></div>
+            </div>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout-card">
+              <div class="c-head" style="color:#5eead4;">Aa Typography &amp; Readability</div>
+              <div class="c-body">
+                <strong>Display:</strong> Plus Jakarta Sans (Bold/800)<br/>
+                <strong>Body &amp; Timings:</strong> Inter (Tabular numbers)<br/>
+                High-contrast white cards for outdoor sunlight legibility at bus shelters.
+              </div>
+            </div>
+
+            <div class="callout-card">
+              <div class="c-head" style="color:#5eead4;">🌐 Regional Inclusion</div>
+              <div class="c-body">
+                Full UI translation across <strong>English, ગુજરાતી (Gujarati), and हिन्दी (Hindi)</strong>, with landmark-first search for non-regular commuters.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-card">
+            <div class="c-head" style="color:#5eead4;">📊 Research Evaluation Metrics (For Field Survey in Vadodara)</div>
+            <div class="c-body">
+              1. <strong>Time-to-First-Route:</strong> Measure seconds taken by a new rider to locate Route 1–6 timings from Sayajiganj.<br/>
+              2. <strong>Task Completion Rate:</strong> % of commuters who find next bus ETA &amp; fare without assistance.<br/>
+              3. <strong>Trust &amp; Safety Score:</strong> Impact of Live GPS, Crowd Pill, and Women's SOS on shifting two-wheeler users to PM-eBus Sewa.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-footer">
+        <span>VadoBus UI Prototype · Designed for Final-Year University Research Study</span>
+        <span>Vadodara, Gujarat · PM-eBus Sewa Commuter Experience</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Allow ?board=N to isolate a single card cleanly for crisp PNG export
+    const params = new URLSearchParams(window.location.search);
+    const single = params.get("board");
+    if (single) {
+      document.querySelector(".toolbar").style.display = "none";
+      document.body.style.padding = "0";
+      document.body.style.background = "transparent";
+      document.querySelectorAll(".board").forEach((el) => {
+        if (el.id !== "board-" + single) el.style.display = "none";
+        else {
+          el.style.borderRadius = "0";
+          el.style.boxShadow = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+
