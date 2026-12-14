@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>VadoBus — Vadodara PM-eBus Sewa</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <main class="app-shell" aria-label="VadoBus app">
     <div class="startup-splash" role="img" aria-label="Vadodara's e-bus service">
-      <img src="assets/vadodara-splash.jpg" alt="Vadodara's E-Bus Service — The Future of Vadodara Rides Electric" />
+      <img src="assets/vadodara-splash.jpeg" alt="Vadodara's E-Bus Service — The Future of Vadodara Rides Electric" />
     </div>
 
     <header class="app-header">
@@ -62,6 +62,27 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script>
+    (() => {
+      const splash = document.querySelector(".startup-splash");
+      const image = splash?.querySelector("img");
+      if (!splash || !image) return;
+
+      const hideSplash = () => splash.classList.add("is-hidden");
+      const startDisplayTimer = () => window.setTimeout(hideSplash, 5000);
+
+      if (image.complete && image.naturalWidth > 0) {
+        if (typeof image.decode === "function") {
+          image.decode().catch(() => {}).then(startDisplayTimer);
+        } else {
+          startDisplayTimer();
+        }
+      } else {
+        image.addEventListener("load", startDisplayTimer, { once: true });
+        image.addEventListener("error", hideSplash, { once: true });
+      }
+    })();
+  </script>
 </body>
 </html>
 
