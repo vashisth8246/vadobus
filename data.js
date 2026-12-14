@@ -3214,8 +3214,8 @@ window.VADOBUS_DATA = {
     },
     {
       "id": "2",
-      "lineName": "Yellow Line",
-      "lineNameGu": "યેલો લાઇન",
+      "lineName": "Brown Line",
+      "lineNameGu": "બ્રાઉન લાઇન",
       "name": "Sayajiganj (Jan Mahel) ↔ Nandesari (via Ranoli)",
       "nameGu": "સયાજીગંજ (જન મહેલ) ↔ નંદેસરી (રણોલી થઈને)",
       "outLabel": "Sayajiganj → Nandesari",
@@ -3229,7 +3229,7 @@ window.VADOBUS_DATA = {
       "firstBus": "06:00 AM",
       "lastBus": "08:30 PM",
       "fareRange": "₹5 – ₹25",
-      "color": "#F9A825",
+      "color": "#986800",
       "activeBuses": [
         {
           "busId": "GJ-06-EV-204",
@@ -10310,8 +10310,8 @@ window.VADOBUS_DATA = {
     },
     {
       "id": "6",
-      "lineName": "Orange Line",
-      "lineNameGu": "ઓરેન્જ લાઇન",
+      "lineName": "Teal Line",
+      "lineNameGu": "ટીલ લાઇન",
       "name": "Sayajiganj (Jan Mahel) ↔ Por GIDC",
       "nameGu": "સયાજીગંજ (જન મહેલ) ↔ પોર GIDC",
       "outLabel": "Sayajiganj → Por GIDC",
@@ -10325,7 +10325,7 @@ window.VADOBUS_DATA = {
       "firstBus": "06:00 AM",
       "lastBus": "09:10 PM",
       "fareRange": "₹5 – ₹25",
-      "color": "#C2410C",
+      "color": "#00796B",
       "activeBuses": [
         {
           "busId": "GJ-06-EV-603",

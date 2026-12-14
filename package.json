@@ -1,0 +1,12 @@
+{
+  "name": "vadobus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vadodara PM-eBus Sewa route and ticketing web app",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -2,63 +2,62 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VadoBus — Vadodara PM-eBus Sewa Interactive Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VadoBus — Vadodara PM-eBus Sewa</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="studio-shell">
-    <section class="app-shell" aria-label="VadoBus app">
-      <div class="phone-screen">
-        <header class="app-header">
-          <div class="app-header-top">
-            <div class="brand-wrap">
-              <div class="brand-badge">⚡</div>
-              <div>
-                <div class="brand-title" id="ui-app-title">VadoBus</div>
-                <div class="brand-sub" id="ui-app-sub">Vadodara PM-eBus Sewa</div>
-              </div>
-            </div>
-            <div class="header-actions">
-              <div class="lang-switch" role="group" aria-label="Language toggle">
-                <button class="lang-btn active" data-lang="en">EN</button>
-                <button class="lang-btn" data-lang="gu">ગુજ</button>
-                <button class="lang-btn" data-lang="hi">हिं</button>
-              </div>
-              <button class="sos-pill" id="btn-quick-sos">SOS</button>
-            </div>
+  <main class="app-shell" aria-label="VadoBus app">
+    <div class="startup-splash" role="img" aria-label="Vadodara's e-bus service">
+      <img src="assets/vadodara-splash.jpg" alt="Vadodara's E-Bus Service — The Future of Vadodara Rides Electric" />
+    </div>
+
+    <header class="app-header">
+      <div class="app-header-top">
+        <div class="brand-wrap">
+          <div class="brand-badge">⚡</div>
+          <div>
+            <div class="brand-title" id="ui-app-title">VadoBus</div>
+            <div class="brand-sub" id="ui-app-sub">Vadodara PM-eBus Sewa</div>
           </div>
-        </header>
-
-        <div class="app-body" id="app-viewport">
-          <!-- Rendered dynamically by app.js -->
         </div>
-
-        <nav class="bottom-nav" aria-label="Primary App Tabs">
-          <button class="nav-item active" data-tab="home">
-            <span class="nav-ico">🏠</span>
-            <span id="nav-lbl-home">Home</span>
-          </button>
-          <button class="nav-item" data-tab="routes">
-            <span class="nav-ico">🚌</span>
-            <span id="nav-lbl-routes">Routes</span>
-          </button>
-          <button class="nav-item" data-tab="stops">
-            <span class="nav-ico">📍</span>
-            <span id="nav-lbl-stops">Stops</span>
-          </button>
-          <button class="nav-item" data-tab="tickets">
-            <span class="nav-ico">🎫</span>
-            <span id="nav-lbl-tickets">Tickets</span>
-          </button>
-          <button class="nav-item" data-tab="help">
-            <span class="nav-ico">🛡️</span>
-            <span id="nav-lbl-help">SOS & Help</span>
-          </button>
-        </nav>
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language toggle">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="gu">ગુજ</button>
+            <button class="lang-btn" data-lang="hi">हिं</button>
+          </div>
+          <button class="sos-pill" id="btn-quick-sos">SOS</button>
+        </div>
       </div>
-    </section>
+    </header>
 
+    <div class="app-body" id="app-viewport">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary App Tabs">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-ico">🏠</span>
+        <span id="nav-lbl-home">Home</span>
+      </button>
+      <button class="nav-item" data-tab="routes">
+        <span class="nav-ico">🚌</span>
+        <span id="nav-lbl-routes">Routes</span>
+      </button>
+      <button class="nav-item" data-tab="stops">
+        <span class="nav-ico">📍</span>
+        <span id="nav-lbl-stops">Stops</span>
+      </button>
+      <button class="nav-item" data-tab="tickets">
+        <span class="nav-ico">🎫</span>
+        <span id="nav-lbl-tickets">Tickets</span>
+      </button>
+      <button class="nav-item" data-tab="help">
+        <span class="nav-ico">🛡️</span>
+        <span id="nav-lbl-help">SOS & Help</span>
+      </button>
+    </nav>
   </main>
 
   <script src="data.js"></script>
